@@ -1,6 +1,7 @@
 "use client";
 
 import { CategorySection } from "./CategorySection";
+import { LineSuggestionsSection } from "./LineSuggestionsSection";
 import type { CodeReviewResult } from "@/lib/types";
 
 interface ReviewResultsProps {
@@ -45,6 +46,7 @@ export function ReviewResults({ result, loading, error }: ReviewResultsProps) {
         variant="info"
         items={result.bestPractices}
       />
+      <LineSuggestionsSection items={result.lineSuggestions} />
     </div>
   );
 }
