@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CopyButton } from "./CopyButton";
 import type { ReviewItem } from "@/lib/types";
 
 type SectionVariant = "danger" | "warning" | "info" | "neutral";
@@ -40,6 +41,12 @@ interface CategorySectionProps {
   variant: SectionVariant;
   items: ReviewItem[];
   defaultOpen?: boolean;
+}
+
+function formatItemCopy(item: ReviewItem): string {
+  const parts = [item.title, item.description, item.suggestion];
+  if (item.line != null) parts.unshift(`Line ${item.line}`);
+  return parts.filter(Boolean).join("\n\n");
 }
 
 export function CategorySection({
@@ -83,7 +90,10 @@ export function CategorySection({
                 key={`${item.title}-${i}`}
                 className={`border-l-2 ${styles.accent} px-4 py-3`}
               >
-                <h4 className="font-medium text-slate-100">{item.title}</h4>
+                <div className="mb-1 flex items-start justify-between gap-2">
+                  <h4 className="font-medium text-slate-100">{item.title}</h4>
+                  <CopyButton text={formatItemCopy(item)} />
+                </div>
                 {item.line != null && (
                   <span className="mb-2 mt-1 inline-block rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-slate-400">
                     Line {item.line}

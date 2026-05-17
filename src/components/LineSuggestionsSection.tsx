@@ -1,10 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { CopyButton } from "./CopyButton";
 import type { LineSuggestion } from "@/lib/types";
 
 interface LineSuggestionsSectionProps {
   items: LineSuggestion[];
+}
+
+function formatCopy(item: LineSuggestion): string {
+  return [
+    `Line ${item.line}`,
+    `Original:\n${item.original}`,
+    `Suggested:\n${item.suggested}`,
+    `Reason: ${item.reason}`,
+  ].join("\n\n");
 }
 
 export function LineSuggestionsSection({ items }: LineSuggestionsSectionProps) {
@@ -18,7 +28,7 @@ export function LineSuggestionsSection({ items }: LineSuggestionsSectionProps) {
         className="flex w-full items-center justify-between bg-violet-500/10 px-4 py-3 text-left text-violet-300"
       >
         <span className="flex items-center gap-2 font-semibold">
-          <span className="rounded-full bg-violet-500/20 px-2 py-0.5 text-xs font-bold">
+          <span className="rounded-full bg-violet-500/20 px-2 py-0.5 text-xs font-bold text-violet-300">
             {items.length}
           </span>
           Line-by-line suggestions
@@ -38,9 +48,12 @@ export function LineSuggestionsSection({ items }: LineSuggestionsSectionProps) {
                 key={`line-${item.line}-${i}`}
                 className="border-l-2 border-l-violet-500 px-4 py-3"
               >
-                <span className="mb-2 inline-block rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-violet-300">
-                  Line {item.line}
-                </span>
+                <div className="mb-2 flex items-start justify-between gap-2">
+                  <span className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-violet-300">
+                    Line {item.line}
+                  </span>
+                  <CopyButton text={formatCopy(item)} />
+                </div>
                 <p className="mb-2 text-sm text-slate-400">{item.reason}</p>
                 <div className="mb-2 rounded-md bg-red-950/30 p-2">
                   <p className="mb-1 text-xs font-medium uppercase text-red-400/80">
