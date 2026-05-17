@@ -2,6 +2,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextRequest, NextResponse } from "next/server";
 import { CLAUDE_MODEL } from "@/lib/config";
 import { buildReviewPrompt } from "@/lib/prompt";
+import { parseReviewResponse } from "@/lib/parse-review";
+import type { CodeReviewResult } from "@/lib/types";
 
 export const runtime = "nodejs";
 
@@ -51,7 +53,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    return NextResponse.json({ raw: text });
+    const result: CodeReviewResult = parseReviewResponse(text);
+    return NextResponse.json(result);
   } catch (error) {
     console.error("Review error:", error);
     const message =

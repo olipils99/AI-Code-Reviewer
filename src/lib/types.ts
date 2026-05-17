@@ -1,3 +1,38 @@
+export type ReviewCategory =
+  | "bugs"
+  | "security"
+  | "performance"
+  | "bestPractices"
+  | "lineSuggestions";
+
+export interface ReviewItem {
+  line?: number;
+  title: string;
+  description: string;
+  suggestion: string;
+}
+
+export interface LineSuggestion {
+  line: number;
+  original: string;
+  suggested: string;
+  reason: string;
+}
+
+export interface CodeReviewResult {
+  bugs: ReviewItem[];
+  security: ReviewItem[];
+  performance: ReviewItem[];
+  bestPractices: ReviewItem[];
+  lineSuggestions: LineSuggestion[];
+  summary?: string;
+}
+
+export interface ReviewRequest {
+  code: string;
+  language: string;
+}
+
 export const LANGUAGES = [
   { value: "javascript", label: "JavaScript" },
   { value: "typescript", label: "TypeScript" },
