@@ -11,16 +11,16 @@ interface ReviewResultsProps {
 
 export function ReviewResults({ result, loading, error }: ReviewResultsProps) {
   if (loading) {
-    return <p className="text-sm text-gray-500">Analyzing your code…</p>;
+    return <p className="text-sm text-slate-400">Analyzing your code…</p>;
   }
 
   if (error) {
-    return <p className="text-sm text-red-600">{error}</p>;
+    return <p className="text-sm text-red-400">{error}</p>;
   }
 
   if (!result) {
     return (
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-slate-500">
         Submit code to see analysis results.
       </p>
     );
@@ -29,14 +29,22 @@ export function ReviewResults({ result, loading, error }: ReviewResultsProps) {
   return (
     <div className="flex flex-col gap-3 overflow-y-auto">
       {result.summary && (
-        <p className="rounded border border-gray-200 bg-gray-50 p-3 text-sm">
+        <p className="rounded border border-slate-700 bg-slate-800/40 p-3 text-sm text-slate-300">
           {result.summary}
         </p>
       )}
-      <CategorySection title="Bugs" items={result.bugs} />
-      <CategorySection title="Security" items={result.security} />
-      <CategorySection title="Performance" items={result.performance} />
-      <CategorySection title="Best practices" items={result.bestPractices} />
+      <CategorySection title="Bugs" variant="danger" items={result.bugs} />
+      <CategorySection title="Security" variant="danger" items={result.security} />
+      <CategorySection
+        title="Performance"
+        variant="warning"
+        items={result.performance}
+      />
+      <CategorySection
+        title="Best practices"
+        variant="info"
+        items={result.bestPractices}
+      />
     </div>
   );
 }
