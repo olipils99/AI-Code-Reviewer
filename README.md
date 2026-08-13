@@ -1,4 +1,4 @@
-# AI Code Reviewer
+# NOT worth using anymore -> there is way better tools out there!
 
 Paste code, pick a language, and get structured feedback from Claude: bugs, security, performance, best practices, and line-by-line fixes.
 
